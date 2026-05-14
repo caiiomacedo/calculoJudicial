@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Mapa Mental - Cálculo Judicial</title>
+
+<style>
+
+:root{
+    --bg:#071018;
+    --card:#0d1722;
+    --primary:#00d4ff;
+    --secondary:#6c63ff;
+    --success:#00ff9d;
+    --danger:#ff4d6d;
+    --text:#e6edf3;
+    --muted:#8b9bb4;
+    --border:#1d2a38;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:
+        radial-gradient(circle at top left,#132238 0%,transparent 30%),
+        radial-gradient(circle at bottom right,#1a1140 0%,transparent 30%),
+        var(--bg);
+
+    color:var(--text);
+    font-family: "Segoe UI", sans-serif;
+    min-height:100vh;
+    padding:40px;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.title h1{
+    font-size:3rem;
+    color:white;
+    letter-spacing:1px;
+}
+
+.title p{
+    color:var(--muted);
+    margin-top:10px;
+}
+
+.tree{
+    list-style:none;
+}
+
+.tree ul{
+    list-style:none;
+    margin-left:30px;
+    padding-left:25px;
+    border-left:1px solid rgba(255,255,255,.08);
+
+    max-height:0;
+    overflow:hidden;
+
+    opacity:0;
+
+    transition:
+        max-height .5s ease,
+        opacity .4s ease;
+}
+
+.tree ul.open{
+    max-height:5000px;
+    opacity:1;
+}
+
+.tree li{
+    margin:12px 0;
+    position:relative;
+}
+
+.node{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:15px;
+
+    padding:16px 20px;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    transition:.25s ease;
+
+    border:1px solid transparent;
+
+    backdrop-filter: blur(10px);
+}
+
+.node:hover{
+    transform:translateX(6px);
+}
+
+.level1{
+    background:linear-gradient(135deg,#0f1d2e,#172b42);
+    border-color:#28405c;
+    box-shadow:0 0 20px rgba(0,212,255,.12);
+}
+
+.level2{
+    background:linear-gradient(135deg,#111927,#1b2235);
+    border-color:#2f3c54;
+}
+
+.level3{
+    background:#101820;
+    border-color:#243244;
+}
+
+.leaf{
+    background:#0d141c;
+    border:1px solid #1b2838;
+    color:#d7e3f4;
+}
+
+.label{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.icon{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:var(--primary);
+
+    box-shadow:0 0 10px var(--primary);
+}
+
+.level2 .icon{
+    background:var(--secondary);
+    box-shadow:0 0 10px var(--secondary);
+}
+
+.level3 .icon{
+    background:var(--success);
+    box-shadow:0 0 10px var(--success);
+}
+
+.arrow{
+    color:var(--muted);
+    transition:.3s;
+}
+
+.arrow.rotate{
+    transform:rotate(90deg);
+    color:var(--primary);
+}
+
+.badge{
+    padding:5px 10px;
+    border-radius:999px;
+    font-size:.75rem;
+    font-weight:600;
+}
+
+.success{
+    background:rgba(0,255,157,.12);
+    color:var(--success);
+}
+
+.danger{
+    background:rgba(255,77,109,.12);
+    color:var(--danger);
+}
+
+.info{
+    background:rgba(0,212,255,.12);
+    color:var(--primary);
+}
+
+.footer{
+    margin-top:50px;
+    text-align:center;
+    color:var(--muted);
+    font-size:.9rem;
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:20px;
+    }
+
+    .title h1{
+        font-size:2rem;
+    }
+
+    .node{
+        padding:14px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="title">
+        <h1>⚖️ Cálculo Judicial</h1>
+        <p>Fluxo de análise para execução e cumprimento de sentença</p>
+    </div>
+
+    <ul class="tree">
+
+        <!-- EXECUÇÃO EXTRAJUDICIAL -->
+
+        <li>
+
+            <div class="node level1 toggle">
+                <div class="label">
+                    <div class="icon"></div>
+                    <span>Execução de Título Extrajudicial</span>
+                </div>
+
+                <span class="arrow">▶</span>
+            </div>
+
+            <ul>
+
+                <li>
+                    <div class="node leaf">
+                        Identificar o contrato
+                    </div>
+                </li>
+
+                <li>
+                    <div class="node leaf">
+                        Verificar valor da causa
+                    </div>
+                </li>
+
+                <li>
+
+                    <div class="node level2 toggle">
+                        <div class="label">
+                            <div class="icon"></div>
+                            <span>Valor de Quitação / Valor de Face</span>
+                        </div>
+
+                        <span class="arrow">▶</span>
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            <div class="node leaf">
+                                Se face maior que a inicial → usar valor da causa
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="node leaf">
+                                Aplicar data e juros da distribuição
+                            </div>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <li>
+                    <div class="node leaf">
+                        Multa e juros contratuais
+                    </div>
+                </li>
+
+                <li>
+                    <div class="node leaf">
+                        Verificar decisão para honorários advocatícios
+                    </div>
+                </li>
+
+                <li>
+                    <div class="node leaf">
+                        Procurar guias de custas
+                    </div>
+                </li>
+
+                <li>
+
+                    <div class="node level2 toggle">
+
+                        <div class="label">
+                            <div class="icon"></div>
+                            <span>Bloqueio Judicial</span>
+                        </div>
+
+                        <span class="arrow">▶</span>
+
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            <div class="node leaf">
+                                <span class="badge success">SE SIM</span>
+                                Colocar no cálculo como desconto
+                            </div>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+            </ul>
+
+        </li>
+
+        <!-- CUMPRIMENTO DE SENTENÇA -->
+
+        <li>
+
+            <div class="node level1 toggle">
+
+                <div class="label">
+                    <div class="icon"></div>
+                    <span>Cumprimento de Sentença</span>
+                </div>
+
+                <span class="arrow">▶</span>
+
+            </div>
+
+            <ul>
+
+                <li>
+                    <div class="node leaf">
+                        Verificar trânsito em julgado
+                    </div>
+                </li>
+
+                <li>
+                    <div class="node leaf">
+                        Analisar sentença de conhecimento
+                    </div>
+                </li>
+
+                <li>
+                    <div class="node leaf">
+                        Verificar índice e data de atualização
+                    </div>
+                </li>
+
+                <li>
+                    <div class="node leaf">
+                        Verificar juros e data de incidência
+                    </div>
+                </li>
+
+                <li>
+                    <div class="node leaf">
+                        Verificar honorários advocatícios
+                    </div>
+                </li>
+
+                <li>
+                    <div class="node leaf">
+                        Verificar acórdão e eventual majoração
+                    </div>
+                </li>
+
+                <li>
+                    <div class="node leaf">
+                        Verificar guias de custas
+                    </div>
+                </li>
+
+                <li>
+
+                    <div class="node level2 toggle">
+
+                        <div class="label">
+                            <div class="icon"></div>
+                            <span>Pagamento Espontâneo</span>
+                        </div>
+
+                        <span class="arrow">▶</span>
+
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            <div class="node leaf">
+                                <span class="badge danger">NEGATIVO</span>
+                                Honorários + multa do cumprimento
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="node leaf">
+                                <span class="badge success">POSITIVO</span>
+                                Extinção do processo
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="node leaf">
+                                <span class="badge info">PARCIAL</span>
+                                Verificar levantamento e lançar desconto
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="node leaf">
+                                <span class="badge success">INTEGRAL</span>
+                                Verificar levantamento e extinguir feito
+                            </div>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <li>
+
+                    <div class="node level2 toggle">
+
+                        <div class="label">
+                            <div class="icon"></div>
+                            <span>Bloqueio Judicial</span>
+                        </div>
+
+                        <span class="arrow">▶</span>
+
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            <div class="node leaf">
+                                <span class="badge success">SE SIM</span>
+                                Colocar no cálculo como desconto
+                            </div>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+            </ul>
+
+        </li>
+
+    </ul>
+
+    <div class="footer">
+        Clique nos tópicos para expandir o fluxo de cálculo judicial
+    </div>
+
+</div>
+
+<script>
+
+document.querySelectorAll(".toggle").forEach(item => {
+
+    item.addEventListener("click", () => {
+
+        const content = item.nextElementSibling;
+
+        if(content){
+
+            content.classList.toggle("open");
+
+            const arrow = item.querySelector(".arrow");
+
+            arrow.classList.toggle("rotate");
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
